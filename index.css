@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html,
+  body {
+    height: 100%;
+    background-color: #090B0F;
+    color: #F1F5F9;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono, .tabular-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom sleek dark scrollbar for desktop and iPad */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.18);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.32);
+}
+
+/* iPad safe area helpers */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0px, env(safe-area-inset-top));
+}
+
+/* Markdown prose refinements for dark mode & Devanagari */
+.jarvis-prose {
+  line-height: 1.65;
+  letter-spacing: 0.005em;
+  overflow-wrap: anywhere;
+}
+
+.jarvis-prose p + p {
+  margin-top: 0.85em;
+}
+
+.jarvis-prose h1,
+.jarvis-prose h2,
+.jarvis-prose h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: #F8FAFC;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+  line-height: 1.3;
+}
+
+.jarvis-prose h1 { font-size: 1.35rem; }
+.jarvis-prose h2 { font-size: 1.15rem; }
+.jarvis-prose h3 { font-size: 1.025rem; }
+
+.jarvis-prose ul {
+  list-style-type: disc;
+  padding-left: 1.35rem;
+  margin: 0.65em 0;
+}
+
+.jarvis-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.35rem;
+  margin: 0.65em 0;
+}
+
+.jarvis-prose li + li {
+  margin-top: 0.3em;
+}
+
+.jarvis-prose strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.jarvis-prose a {
+  color: #38BDF8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.jarvis-prose blockquote {
+  border-left: 2px solid rgba(56, 189, 248, 0.45);
+  padding-left: 0.9rem;
+  color: #CBD5E1;
+  margin: 0.8em 0;
+}
+
+.jarvis-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85em 0;
+  font-size: 0.875rem;
+}
+
+.jarvis-prose th,
+.jarvis-prose td {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.jarvis-prose th {
+  background: rgba(255, 255, 255, 0.04);
+  font-weight: 600;
+  color: #F8FAFC;
+}
+
+.jarvis-prose :not(pre) > code {
+  background: rgba(255, 255, 255, 0.08);
+  color: #BAE6FD;
+  padding: 0.15rem 0.38rem;
+  border-radius: 0.35rem;
+  font-size: 0.875em;
+}

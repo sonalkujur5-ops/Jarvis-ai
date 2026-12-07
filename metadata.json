@@ -1,0 +1,6 @@
+{
+  "name": "JARVIS AI",
+  "description": "Bilingual Hindi and English AI assistant with voice input, dark iPad-ready interface, conversation dashboard, and future 2D/3D cartoon and AI video studio.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
